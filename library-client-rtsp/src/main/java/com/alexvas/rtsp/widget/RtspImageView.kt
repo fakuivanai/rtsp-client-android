@@ -24,11 +24,9 @@ class RtspImageView : ImageView {
     }
 
     private var rtspProcessor = RtspProcessor(onVideoDecoderCreateRequested = {
-            videoMimeType, videoWidth, videoHeight, videoRotation, videoFrameQueue, videoDecoderListener, videoDecoderType, _ ->
+            videoMimeType, videoRotation, videoFrameQueue, videoDecoderListener, videoDecoderType, _ ->
         VideoDecoderBitmapThread(
             videoMimeType,
-            videoWidth,
-            videoHeight,
             videoRotation,
             videoFrameQueue,
             videoDecoderListener,

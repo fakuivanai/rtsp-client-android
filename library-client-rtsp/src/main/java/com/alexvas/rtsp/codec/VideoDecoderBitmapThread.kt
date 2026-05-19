@@ -9,8 +9,6 @@ import com.alexvas.rtsp.codec.color.ColorConverterImageAndroidX
 
 class VideoDecoderBitmapThread(
     mimeType: String,
-    width: Int,
-    height: Int,
     rotation: Int, // 0, 90, 180, 270
     videoFrameQueue: VideoFrameQueue,
     videoDecoderListener: VideoDecoderListener,
@@ -18,8 +16,8 @@ class VideoDecoderBitmapThread(
     videoDecoderType: DecoderType = DecoderType.HARDWARE
 ): VideoDecodeThread(
     mimeType,
-    width,
-    height,
+    1920,
+    1080,
     rotation,
     videoFrameQueue,
     videoDecoderListener,

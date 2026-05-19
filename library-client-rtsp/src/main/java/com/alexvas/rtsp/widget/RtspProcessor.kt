@@ -30,8 +30,6 @@ import kotlin.math.min
 class RtspProcessor(
     private var onVideoDecoderCreateRequested: ((
         videoMimeType: String,
-        videoWidth: Int,
-        videoHeight: Int,
         videoRotation: Int, // 0, 90, 180, 270
         videoFrameQueue: VideoFrameQueue,
         videoDecoderListener: VideoDecoderListener,
@@ -65,8 +63,6 @@ class RtspProcessor(
     private var audioSampleRate: Int = 0
     private var audioChannelCount: Int = 0
     private var audioCodecConfig: ByteArray? = null
-    private var streamVideoWidth: Int = DEFAULT_VIDEO_WIDTH
-    private var streamVideoHeight: Int = DEFAULT_VIDEO_HEIGHT
     private var firstFrameRendered = false
     var statistics = Statistics()
         get() {
@@ -186,15 +182,6 @@ class RtspProcessor(
                             0
                         )
                     )
-                    VideoCodecUtils.getWidthHeightFromArray(
-                        data,
-                        0,
-                        data.size,
-                        isH265 = videoMimeType == MediaFormat.MIMETYPE_VIDEO_HEVC,
-                    )?.let { widthHeight ->
-                        streamVideoWidth = widthHeight.first
-                        streamVideoHeight = widthHeight.second
-                    }
                     try {
                         val startNalOffset = if (sps[3] == 1.toByte()) 5 else 4
                         val spsData = NalUnitUtil.parseSpsNalUnitPayload(
@@ -438,8 +425,6 @@ class RtspProcessor(
             Log.i(TAG, "Starting video decoder with mime type \"$videoMimeType\"")
             videoDecodeThread = onVideoDecoderCreateRequested.invoke(
                 videoMimeType,
-                streamVideoWidth,
-                streamVideoHeight,
                 videoRotation,
                 videoFrameQueue,
                 videoDecoderListener,
@@ -484,8 +469,6 @@ class RtspProcessor(
         this.requestVideo = requestVideo
         this.requestAudio = requestAudio
         this.requestApplication = requestApplication
-        this.streamVideoWidth = DEFAULT_VIDEO_WIDTH
-        this.streamVideoHeight = DEFAULT_VIDEO_HEIGHT
         rtspThread = RtspThread().apply {
             name = "RTSP IO thread [${getUriName()}]"
             start()
@@ -634,8 +617,6 @@ class RtspProcessor(
         private const val DEBUG = false
 
         private const val DEFAULT_RTSP_PORT = 554
-        private const val DEFAULT_VIDEO_WIDTH = 1920
-        private const val DEFAULT_VIDEO_HEIGHT = 1080
 
         const val DEFAULT_SOCKET_TIMEOUT = 5000
     }
