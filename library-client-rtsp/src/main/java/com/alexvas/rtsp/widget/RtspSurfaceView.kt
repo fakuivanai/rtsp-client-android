@@ -25,6 +25,8 @@ open class RtspSurfaceView: SurfaceView {
     private var rtspProcessor = RtspProcessor(
         onVideoDecoderCreateRequested = {
                 videoMimeType,
+                _,
+                _,
                 videoRotation,
                 videoFrameQueue,
                 videoDecoderListener,
