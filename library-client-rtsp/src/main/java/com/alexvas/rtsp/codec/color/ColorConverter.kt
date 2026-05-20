@@ -74,18 +74,17 @@ internal class AndroidImageProxy(private val image: Image) : ImageProxy {
         return planes as Array<ImageProxy.PlaneProxy>
     }
 
-    /** An [ImageProxy.PlaneProxy] which wraps around an [Image.Plane].  */
-    private class AndroidPlaneProxy(private val mPlane: Image.Plane) : ImageProxy.PlaneProxy {
+    private class AndroidPlaneProxy(private val plane: Image.Plane) : ImageProxy.PlaneProxy {
         override fun getRowStride(): Int {
-            return mPlane.rowStride
+            return plane.rowStride
         }
 
         override fun getPixelStride(): Int {
-            return mPlane.pixelStride
+            return plane.pixelStride
         }
 
         override fun getBuffer(): ByteBuffer {
-            return mPlane.buffer
+            return plane.buffer
         }
     }
 
@@ -97,4 +96,5 @@ internal class AndroidImageProxy(private val image: Image) : ImageProxy {
     override fun getImage(): Image {
         return image
     }
+
 }

@@ -130,6 +130,14 @@ class RtspProcessor(
 
     private val proxyClientListener = object: RtspClient.RtspClientListener {
 
+        private fun currentVideoCodecType(): VideoCodecType {
+            return if (videoMimeType == MediaFormat.MIMETYPE_VIDEO_HEVC) {
+                VideoCodecType.H265
+            } else {
+                VideoCodecType.H264
+            }
+        }
+
         override fun onRtspConnecting() {
             if (DEBUG) Log.v(TAG, "onRtspConnecting()")
             uiHandler.post {
@@ -166,7 +174,7 @@ class RtspProcessor(
                     vps.copyInto(data, offset, 0, vps.size)
                     videoFrameQueue.push(
                         FrameQueue.VideoFrame(
-                            VideoCodecType.H264,
+                            currentVideoCodecType(),
                             isKeyframe = true,
                             data,
                             0,
@@ -225,7 +233,7 @@ class RtspProcessor(
             val isKeyframe = VideoCodecUtils.isAnyKeyFrame(data, offset, min(length, 1000), isH265)
 
             var videoFrame = FrameQueue.VideoFrame(
-                VideoCodecType.H264,
+                currentVideoCodecType(),
                 isKeyframe,
                 data,
                 offset,
